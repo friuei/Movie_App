@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${movie.title}">Movie Details</title>
+</head>
+<body>
+<h1 th:text="${movie.title}">Movie Title</h1>
+<p><strong>Year:</strong> <span th:text="${movie.year}"></span></p>
+<p><strong>Genre:</strong> <span th:text="${movie.genre}"></span></p>
+<p><strong>Director:</strong> <span th:text="${movie.director}"></span></p>
+<p><strong>Plot:</strong> <span th:text="${movie.plot}"></span></p>
+<img th:src="${movie.poster}" alt="Poster" width="200"/>
+
+<p><a href="/movies">Back to search</a></p>
+</body>
+</html>

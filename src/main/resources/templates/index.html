@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Search</title>
+</head>
+<body>
+<h1>Movie Search</h1>
+
+<form action="/movies/search" method="get">
+    <input type="text" name="q" placeholder="Enter movie title"
+           th:value="${query}">
+    <button type="submit">Search</button>
+</form>
+
+<div th:if="${movies != null}">
+    <h2>Results:</h2>
+    <ul>
+        <li th:each="movie : ${movies}">
+            <a th:href="@{/movies/{id}(id=${movie.imdbID})}"
+               th:text="${movie.title} + ' (' + ${movie.year} + ')'"></a>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
